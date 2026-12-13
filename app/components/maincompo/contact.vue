@@ -32,7 +32,7 @@
                         </button>
                     </li>
                     <li>
-                        <NuxtLink to="/" class="btn-style2">github Link</NuxtLink>
+                        <NuxtLink to="https://github.com/mandarin1977" class="btn-style2">github Link</NuxtLink>
                     </li>
                     <li>
                         <NuxtLink to="/" class="btn-style2">이력서 PDF</NuxtLink>

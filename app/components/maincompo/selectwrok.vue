@@ -83,15 +83,15 @@
 const categories = ['전체', '디자인', '퍼블리싱', 'CMS 구축', '금융 SI' , 'Front', 'ect', '개인작업']
 const act = ref('전체')
 const works = [
-    { id: 1, title: '부산남구육아종합지원센터 UI 개발', categories: ['퍼블리싱'], year:'2026' , worknum: ' · PUBLIC WEBSITE', worktxt: '부산남구육아종합지원센터 홈페이지 화면 구축', featured: true, bindsrc: '/noImg.png' , bindherf: '/projects'},
-    { id: 2, title: 'NH농협 차세대 계정계 UI 퍼블리싱', categories: ['금융 SI'], year:'2026', worknum: ' · FINANCIAL SYSTEM', worktxt: '복잡한 금융 업무 흐름을 이해하고, WebSquare 기반 화면을 일관된 기준으로 구현', featured: true, bindsrc: '/noImg.png', bindherf: '/projects' },
-    { id: 3, title: '가온메탈온메탈 홈페이지 구축', categories: ['CMS 구축'], year:'2025', worknum: ' · COMPANY WEBSITE', worktxt: 'cms기반 울진군체육회 홈페이지 화면 구축', featured: true, bindsrc: '/noImg.png' , bindherf: '/projects'},
-    { id: 4, title: '울진군체육회 홈페이지 UI 퍼블리싱', categories: ['퍼블리싱'], year:'2024', worknum: ' · PUBLIC WEBSITE', worktxt: 'cms기반 울진군체육회 홈페이지 화면 구축',featured: false , bindsrc: '/noImg.png' , bindherf: '/projects'},
-    { id: 5, title: '이모션가든 유지보수', categories: ['Front'], year:'2024', worknum: ' · WEB APP', featured: true , worktxt: '하루 일기 3줄을 적고 감정분석하면 ai가 감정을 분석하고 나서 꽃이 나오는 감정일기앱', bindsrc: '/noImg.png' , bindherf: '/projects'},
-    { id: 6, title: 'Vdesk', categories: ['퍼블리싱'], year:'2025', worknum: ' · UI SYSTEM', featured: false , worktxt: 'Vdesk - 웹 구동 페이지 ui제작', bindsrc: '/noImg.png' , bindherf: '/projects'},
-    { id: 7, title: 'Dr.Cure', categories: ['Front'], year:'2025', worknum: ' · FRONT UI', featured: false , worktxt: '(주)코어트레이더스 자사몰 Dr.Cure cms 퍼블리싱을 통한 구축', bindsrc: '/noImg.png' , bindherf: '/projects'},
-    { id: 10,title: '우산재단 병원 홈페이지 이전·복원',categories: ['CMS 구축'],year: '2026',worknum: 'MEDICAL CENTER WEBSITE · 2026',worktxt: '관리 업체 폐업으로 서버 접근이 끊긴 재단 산하 사이트를 복원해 그누보드 기반으로 이전',featured: false,bindsrc: '/noImg.png',bindherf: '/projects',},    { id: 9, title: 'Vdesk', categories: ['퍼블리싱'], year:'2025', worknum: ' · UI SYSTEM', featured:false , worktxt: 'Vdesk - 웹 구동 페이지 ui제작', bindsrc: '/noImg.png' , bindherf: '/projects'},
-    { id: 10, title: 'Vdesk', categories: ['퍼블리싱'], year:'2025', worknum: ' · UI SYSTEM', featured: false , worktxt: 'Vdesk - 웹 구동 페이지 ui제작', bindsrc: '/noImg.png' , bindherf: '/projects'},
+    { id: 1, title: '헌법재판소 누리집 리뉴얼 UI 개선', categories: ['퍼블리싱'], year:'2026' , worknum: ' · PUBLIC WEBSITE', worktxt: '심판사건 조회 화면의 검색·표·팝업 마크업과 가독성을 개선하고, 공통 아이콘 제작 및 웹접근성 개선 대응', featured: true, bindsrc: '/main/images/work-ccourt-desktop.jpg', bindherf: '/projects'},
+    { id: 2, title: '부산남구육아종합지원센터 UI 개발', categories: ['퍼블리싱'], year:'2026' , worknum: ' · PUBLIC WEBSITE', worktxt: '부산남구육아종합지원센터 홈페이지 화면 구축', featured: true, bindsrc: '/main/images/work-namgu-desktop.jpg' , bindherf: '/projects' },
+    { id: 3, title: 'NH농협 차세대 계정계 UI 퍼블리싱', categories: ['금융 SI'], year:'2026', worknum: ' · FINANCIAL SYSTEM', worktxt: '복잡한 금융 업무 흐름을 이해하고, WebSquare 기반 화면을 일관된 기준으로 구현', featured: true, bindsrc: '/main/images/work-nh-desktop.jpg', bindherf: '/projects' },
+    { id: 4, title: '가온메탈온메탈 홈페이지 구축', categories: ['CMS 구축'], year:'2025', worknum: ' · COMPANY WEBSITE', worktxt: 'cms기반 울진군체육회 홈페이지 화면 구축', featured: true, bindsrc: '/main/images/work-gaonmetal-desktop.jpg' , bindherf: '/projects'},
+    { id: 5, title: '울진군체육회 홈페이지 UI 퍼블리싱', categories: ['퍼블리싱'], year:'2024', worknum: ' · PUBLIC WEBSITE', worktxt: 'cms기반 울진군체육회 홈페이지 화면 구축',featured: false , bindsrc: '/main/images/work-uljin-desktop.jpg' , bindherf: '/projects'},
+    { id: 6, title: '이모션가든 유지보수', categories: ['Front'], year:'2024', worknum: ' · WEB APP', featured: true , worktxt: '하루 일기 3줄을 적고 감정분석하면 ai가 감정을 분석하고 나서 꽃이 나오는 감정일기앱', bindsrc: '/main/images/work-emotion-garden-mobile.jpg' , bindherf: '/projects'},
+    { id: 7, title: 'Vdesk', categories: ['퍼블리싱'], year:'2025', worknum: ' · UI SYSTEM', featured: false , worktxt: 'Vdesk - 웹 구동 페이지 ui제작', bindsrc: '/main/images/work-vdesk-desktop.jpg' , bindherf: '/projects'},
+    { id: 8, title: 'Dr.Cure', categories: ['Front'], year:'2025', worknum: ' · FRONT UI', featured: false , worktxt: '(주)코어트레이더스 자사몰 Dr.Cure cms 퍼블리싱을 통한 구축', bindsrc: '/main/images/work-dr-cure-r-desktop.jpg' , bindherf: '/projects'},
+    { id: 9,title: '우산재단 병원 홈페이지 이전·복원',categories: ['CMS 구축'],year: '2026',worknum: 'MEDICAL CENTER WEBSITE · 2026',worktxt: '관리 업체 폐업으로 서버 접근이 끊긴 재단 산하 사이트를 복원해 그누보드 기반으로 이전',featured: false,bindsrc: '/main/images/work-usan-hospital-desktop.jpg',bindherf: '/projects',},
 ]
 const filtered = computed(() =>
     act.value === '전체'
