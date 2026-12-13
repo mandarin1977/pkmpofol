@@ -1,5 +1,5 @@
 <template>
-    <section class="sct historynum">
+    <section ref="counterArea" class="sct historynum">
         <div class="inner">
             <article class="mainBoxtit">
                 <p>
@@ -16,21 +16,19 @@
                     경험은 결과로 남깁니다.
                     <br>
                     <span>
-                        확인할 수 있는 숫자로 소개합니다.
+                        다양한 프로젝트에서 쌓아온 실무 경험입니다.
                     </span>
                 </h2>
             </article>
             <article class="numlistul">
                 <ul>
-                    <li v-for="numberlist in numberlists">
-                        <p class="numberTit">
-                            <span>[</span>
-                            {{numberlist.number}}
-                            <span>]</span>
-                        </p>
-                        <p>
-                            {{numberlist.txt}}
-                        </p>
+                    <li v-for="(numberlist, index) in numberlists" :key="numberlist.id">
+                    <p class="numberTit">
+                        <span>[</span>
+                        {{ counts[index] }}{{ numberlist.unit }}+
+                        <span>]</span>
+                    </p>
+                    <p>{{ numberlist.txt }}</p>
                     </li>
                 </ul>
             </article>
@@ -38,12 +36,75 @@
     </section>
 </template>
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+
 const numberlists = [
-    {id:1, number:'100', txt: '납품 사이트'},
-    {id:2, number:'200', txt: '수행 프로젝트'},
-    {id:3, number:'150', txt: '구현 화면'},
-    {id:4, number:'200', txt: '운영·유지보수'},
+  { id: 1, number: 3, unit: '년', txt: '실무 경력' },
+  { id: 2, number: 30, unit: '', txt: '참여 프로젝트' },
+  { id: 3, number: 4, unit: '건', txt: '공공·금융 프로젝트' },
+  { id: 4, number: 4, unit: '건', txt: 'CMS 구축·이전' },
 ]
+
+const counterArea = ref(null)
+const counts = ref(numberlists.map(() => 0))
+
+let observer
+let frameId
+let started = false
+
+function startCount() {
+  if (started) return
+  started = true
+
+  // 움직임 최소화 설정을 사용하면 최종 숫자를 바로 표시
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    counts.value = numberlists.map(item => item.number)
+    return
+  }
+
+  const duration = 1600
+  const startTime = performance.now()
+
+  function tick(now) {
+    const progress = Math.min((now - startTime) / duration, 1)
+    const eased = 1 - Math.pow(1 - progress, 3)
+
+    counts.value = numberlists.map(item =>
+      Math.floor(item.number * eased)
+    )
+
+    if (progress < 1) {
+      frameId = requestAnimationFrame(tick)
+    }
+  }
+
+  frameId = requestAnimationFrame(tick)
+}
+
+onMounted(() => {
+  observer = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          startCount()
+          observer.unobserve(entry.target)
+        }
+      }
+    },
+    {
+      threshold: 0.2,
+    }
+  )
+
+  if (counterArea.value) {
+    observer.observe(counterArea.value)
+  }
+})
+
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  if (frameId !== undefined) cancelAnimationFrame(frameId)
+})
 </script>
 <style scoped>
 .mainBoxtit{
@@ -72,6 +133,7 @@ const numberlists = [
     color: var(--ink);
     /* ORI v2/h2 */
     font-family: Inter;
+    font-variant-numeric: tabular-nums;
     font-size: var(--type-h2);
     font-style: normal;
     font-weight: 500;

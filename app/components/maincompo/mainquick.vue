@@ -1,35 +1,90 @@
 <template>
     <section class="sct mainQuick" aria-label="사용기술">
         <div class="inner">
-            <div class="marquee">
-                <div class="marquee_track">
-                    <ul
-                        v-for="copy in 2"
-                        :key="copy"
-                        class="marguee_list"
-                        :aria-hidden="copy === 2 ? true : undefined"
-                        >   
-                        <li v-for="item in mainQuickLists" :key="item.mqTit">
-                            {{ item.mqTit }}
-                        </li>
-                    </ul>
-                </div>
+            <div ref="marquee" class="marquee">
+              <div
+                class="marquee_track"
+                :class="{ 'is-ready': ready }"
+                :style="{
+                  '--distance': `${distance}px`,
+                  '--duration': `${distance / 45}s`,
+                }"
+              >
+                  <ul
+                    v-for="copy in copies"
+                    :key="copy"
+                    class="marquee_list"
+                    :aria-hidden="copy > 1 ? 'true' : undefined"
+                  > 
+                    <li v-for="item in mainQuickLists" :key="item">
+                      {{ item }}
+                    </li>
+                  </ul>
+              </div>
             </div>
         </div>
     </section>
 </template>
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+
 const mainQuickLists = [
-    {mqTit : 'Figma'},
-    {mqTit : 'Photoshop'},
-    {mqTit : 'HTML · CSS'},
-    {mqTit : 'jQuery'},
-    {mqTit : 'WebSquare 5.0'},
-    {mqTit : 'Vue 3'},
-    {mqTit : 'WordPress'},
-    {mqTit : 'Gnuboard'},
-    {mqTit : 'Cafe24'},
+  'Figma',
+  'Photoshop',
+  'HTML · CSS',
+  'jQuery',
+  'WebSquare 5.0',
+  'Vue 3',
+  'WordPress',
+  'Gnuboard',
+  'Cafe24',
 ]
+
+const marquee = ref(null)
+const copies = ref(2)
+const distance = ref(0)
+const ready = ref(false)
+
+let resizeObserver
+let disposed = false
+
+function measure() {
+  const container = marquee.value
+  const list = container?.querySelector('.marquee_list')
+
+  if (!container || !list) return
+
+  const width = list.getBoundingClientRect().width
+  if (!width) return
+
+  distance.value = width
+
+
+  copies.value = Math.max(
+    2,
+    Math.ceil(container.clientWidth / width) + 2
+  )
+
+  ready.value = true
+}
+
+onMounted(async () => {
+  await document.fonts.ready
+  if (disposed) return
+
+  measure()
+
+  resizeObserver = new ResizeObserver(measure)
+  resizeObserver.observe(marquee.value)
+
+  const list = marquee.value.querySelector('.marquee_list')
+  if (list) resizeObserver.observe(list)
+})
+
+onBeforeUnmount(() => {
+  disposed = true
+  resizeObserver?.disconnect()
+})
 </script>
 
 <style scoped>
@@ -39,12 +94,13 @@ const mainQuickLists = [
 }
 
 .mainQuick > .inner {
-    min-width: 0;
-    padding-inline: unset!important;
+  min-width: 0;
+  padding-inline: 0 !important;
 }
 
 .marquee {
   width: 100%;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -53,33 +109,36 @@ const mainQuickLists = [
   flex-direction: row;
   flex-wrap: nowrap;
   width: max-content;
-  animation: tools-scroll 30s linear infinite;
 }
 
-.marguee_list {
+.marquee_track.is-ready {
+  animation: tools-scroll var(--duration) linear infinite;
+}
+
+.mainQuick .marquee_list {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: center;
-  justify-content: space-around;
-  flex-shrink: 0;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  width: max-content;
   gap: 6rem;
   margin: 0;
-  padding: 0 3rem;
-  box-sizing: border-box;
+
+  /* 最後の項目と次のFigmaの間も同じ間隔 */
+  padding: 0 6rem 0 0;
+
   list-style: none;
+  box-sizing: border-box;
 }
 
-.marguee_list li {
-  flex-shrink: 0;
+.marquee_list li {
+  flex: 0 0 auto;
   white-space: nowrap;
   color: var(--ink-3);
   font-weight: 500;
   line-height: 1.6;
-}
-
-.marquee:hover .marquee_track {
-  animation-play-state: paused;
 }
 
 @keyframes tools-scroll {
@@ -87,26 +146,21 @@ const mainQuickLists = [
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (min-width: 1920px) {
-  .marguee_list {
-    --marquee-width: 1600px;
+    /* 全体の半分ではなく、1묶음 너비만큼 이동 */
+    transform: translateX(calc(-1 * var(--distance)));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .marquee_track.is-ready {
+    animation: none;
+  }
+
   .marquee {
     overflow-x: auto;
   }
 
-  .marquee_track {
-    animation: none;
-  }
-
-  .marguee_list[aria-hidden="true"] {
+  .marquee_list[aria-hidden="true"] {
     display: none;
   }
 }
