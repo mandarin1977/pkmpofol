@@ -1,9 +1,8 @@
 <template>
     <footer class="ft">
         <div class="inner">
-            <address>
-                © 2026 오리플라잉
-            </address>
+            <p class="ft-copyright">© 2026 ORI FLYING</p>
+            <p class="ft-credit">DESIGNED &amp; BUILT BY ORI FLYING</p>
         </div>
     </footer>
 </template>

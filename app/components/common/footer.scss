@@ -1,5 +1,47 @@
-.ft{
-    .inner{
-        flex-direction: column;
+footer.ft {
+    background: var(--bg, #f4f4f1);
+    color: var(--ink-2, #5b5b57);
+
+    > .inner {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: clamp(28px, 3vw, 64px) clamp(20px, 2.3vw, 56px);
+        box-sizing: border-box;
+    }
+
+    p {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 400;
+        font-style: normal;
+        line-height: 1.6;
+        letter-spacing: 0.04em;
+    }
+
+    .ft-credit {
+        margin-left: auto;
+        text-align: right;
+    }
+
+    @media (max-width: 640px) {
+        > .inner {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        p { font-size: 12px; }
+
+        .ft-credit {
+            margin-left: 0;
+            text-align: left;
+        }
     }
 }
