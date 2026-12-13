@@ -36,52 +36,206 @@
         />
 
         <ul class="careerCardList">
-          <li v-for="career in careers" :key="career.id">
-            <article
-              class="careerCard"
-              :aria-labelledby="`career-company-${career.id}`"
-            >
+          <li>
+            <article class="careerCard" aria-labelledby="career-company-1">
               <div class="careerIdentity">
-                <p class="subCaption">{{ career.period }}</p>
+                <p class="subCaption">2026.09 — 현재</p>
 
-                <h3
-                  :id="`career-company-${career.id}`"
-                  class="subCardTitle"
-                >
-                  {{ career.company }}
+                <h3 id="career-company-1" class="subCardTitle">
+                  소프트보울
                 </h3>
 
-                <p class="subDescription">{{ career.role }}</p>
+                <p class="subDescription">
+                  DX 웹팀 웹퍼블리셔·웹디자이너
+                </p>
 
-                <span v-if="career.current" class="careerCurrent">
-                  현재
-                </span>
+                <span class="careerCurrent">현재</span>
               </div>
 
               <div class="careerDetail">
                 <ul class="careerDuties">
-                  <li v-for="duty in career.duties" :key="duty">
-                    {{ duty }}
+                  <li>
+                    부산남구육아종합지원센터 신규 구축
+                    (디자인·퍼블리싱, 개발부 협업)
+                  </li>
+                  <li>고객사 공공 사이트 유지보수 · 디자인 QA</li>
+                  <li>
+                    [공공기관 누리집 웹접근성 개선 — 공개 가능 여부 확인 후 기입]
                   </li>
                 </ul>
 
                 <ul class="careerWorks" aria-label="대표 작업">
-                  <li v-for="work in career.works" :key="work.title">
-                    <component
-                      :is="work.href ? 'a' : 'span'"
-                      :href="work.href || undefined"
-                      class="subTextLink"
-                    >
-                      {{ work.title }}
+                  <li>
+                    <span class="subTextLink">
+                      부산남구육아종합지원센터
                       <span aria-hidden="true">→</span>
-                    </component>
+                    </span>
                   </li>
                 </ul>
 
                 <ul class="skillList" aria-label="작업 환경">
-                  <li v-for="tool in career.tools" :key="tool">
-                    {{ tool }}
+                  <li>ASP</li>
+                  <li>JavaScript</li>
+                  <li>Figma</li>
+                  <li>GitLab</li>
+                  <li>폐쇄망 환경</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="careerCard" aria-labelledby="career-company-2">
+              <div class="careerIdentity">
+                <p class="subCaption">2026.05 — 2026.09</p>
+
+                <h3 id="career-company-2" class="subCardTitle">
+                  ㈜크레아이디
+                </h3>
+
+                <p class="subDescription">퍼블리싱팀</p>
+              </div>
+
+              <div class="careerDetail">
+                <ul class="careerDuties">
+                  <li>NH농협 차세대 계정계 업무 화면 UI 퍼블리싱</li>
+                </ul>
+
+                <ul class="careerWorks" aria-label="대표 작업">
+                  <li>
+                    <span class="subTextLink">
+                      NH농협 차세대 계정계 UI 퍼블리싱
+                      <span aria-hidden="true">→</span>
+                    </span>
                   </li>
+                </ul>
+
+                <ul class="skillList" aria-label="작업 환경">
+                  <li>WebSquare 5.0</li>
+                  <li>jQuery</li>
+                  <li>SVN</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="careerCard" aria-labelledby="career-company-3">
+              <div class="careerIdentity">
+                <p class="subCaption">2025.08 — 2026.04</p>
+
+                <h3 id="career-company-3" class="subCardTitle">
+                  스토리진
+                </h3>
+
+                <p class="subDescription">웹팀</p>
+              </div>
+
+              <div class="careerDetail">
+                <ul class="careerDuties">
+                  <li>CMS 기반 기업 홈페이지 신규 구축</li>
+                  <li>재단 산하 병원 홈페이지 5곳 이전·복원</li>
+                  <li>SEO/GEO 구조 개선</li>
+                </ul>
+
+                <ul class="careerWorks" aria-label="대표 작업">
+                  <li>
+                    <span class="subTextLink">
+                      가온메탈 홈페이지 구축
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </li>
+                  <li>
+                    <span class="subTextLink">
+                      우산재단 병원 홈페이지 이전·복원
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </li>
+                </ul>
+
+                <ul class="skillList" aria-label="작업 환경">
+                  <li>PHP</li>
+                  <li>MySQL</li>
+                  <li>Gnuboard</li>
+                  <li>FTP</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="careerCard" aria-labelledby="career-company-4">
+              <div class="careerIdentity">
+                <p class="subCaption">2025.03 — 2025.08</p>
+
+                <h3 id="career-company-4" class="subCardTitle">
+                  코어플랫폼
+                </h3>
+
+                <p class="subDescription">플랫폼팀</p>
+              </div>
+
+              <div class="careerDetail">
+                <ul class="careerDuties">
+                  <li>자사 브랜드 쇼핑몰 퍼블리싱 및 프론트 일부</li>
+                </ul>
+
+                <ul class="careerWorks" aria-label="대표 작업">
+                  <li>
+                    <span class="subTextLink">
+                      Dr.Cure 자사몰
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </li>
+                </ul>
+
+                <ul class="skillList" aria-label="작업 환경">
+                  <li>[직접 기입]</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="careerCard" aria-labelledby="career-company-5">
+              <div class="careerIdentity">
+                <p class="subCaption">2023.10 — 2024.12</p>
+
+                <h3 id="career-company-5" class="subCardTitle">
+                  부산인터넷방송국
+                </h3>
+
+                <p class="subDescription">디자인팀</p>
+              </div>
+
+              <div class="careerDetail">
+                <ul class="careerDuties">
+                  <li>
+                    공공기관·기업 클라이언트 웹사이트 10개 이상 디자인·퍼블리싱
+                  </li>
+                </ul>
+
+                <ul class="careerWorks" aria-label="대표 작업">
+                  <li>
+                    <span class="subTextLink">
+                      울진군체육회 홈페이지
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </li>
+                  <li>
+                    <span class="subTextLink">
+                      2024 주니어 해양컨퍼런스
+                      <span aria-hidden="true">→</span>
+                    </span>
+                  </li>
+                </ul>
+
+                <ul class="skillList" aria-label="작업 환경">
+                  <li>PHP CMS</li>
+                  <li>HTML/CSS</li>
+                  <li>jQuery</li>
+                  <li>Photoshop</li>
+                  <li>Illustrator</li>
                 </ul>
               </div>
             </article>
