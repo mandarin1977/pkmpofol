@@ -4,6 +4,10 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   css: [
     '@sun-typeface/suit/fonts/static/woff2/SUIT.css',
+    '~/assets/common.css',
+    '~/assets/component.css',
+    '~/assets/scss/main.scss',
+    '~/assets/scss/sub.scss',
   ],
   runtimeConfig: {
     public: {

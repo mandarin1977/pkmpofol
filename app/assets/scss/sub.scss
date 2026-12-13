@@ -1,0 +1,669 @@
+.subPage {
+  --layout-gutter: 24px;
+  --sub-content-width: 1600px;
+  --sub-page-padding: 80px;
+  --sub-section-gap: 160px;
+  --sub-card-padding: 32px;
+  --sub-box-padding: 48px;
+
+  --type-h2: 64px;
+  --type-statement: 36px;
+  --sub-card-title: 36px;
+
+  // 1600px 기준: 4col = 517.33px
+  --sub-four-columns: calc((100% - var(--layout-gutter) * 2) / 3);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--sub-section-gap);
+  padding-block: var(--space-80) var(--sub-section-gap);
+  color: var(--ink);
+  font-size: var(--type-body);
+  line-height: var(--body-leading);
+
+  > .sct,
+  .aboutEducationBehind > .sct {
+    width: 100%;
+  }
+
+  .sct > .inner {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--space-48);
+    width: min(
+      calc(100% - var(--sub-page-padding) * 2),
+      var(--sub-content-width)
+    );
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  .subEyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    color: inherit;
+    font-size: var(--type-caption);
+    font-weight: 400;
+    line-height: var(--caption-leading);
+    letter-spacing: var(--caption-tracking);
+  }
+
+  .subEyebrow i {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .subCaption {
+    font-size: var(--type-caption);
+    font-weight: 400;
+    line-height: var(--caption-leading);
+  }
+
+  .subPageTitle {
+    color: var(--ink);
+    font-size: var(--type-h2);
+    font-weight: var(--h2-weight);
+    line-height: var(--h2-leading);
+    letter-spacing: var(--h2-tracking);
+  }
+
+  .subStatement,
+  .subCardTitle {
+    color: inherit;
+    font-size: var(--type-statement);
+    font-weight: var(--statement-weight);
+    line-height: var(--statement-leading);
+  }
+
+  .subCardTitle {
+    font-size: var(--sub-card-title);
+  }
+
+  // 구현 메모: word-break: keep-all 적용
+  .subStatement,
+  .subPageTitle,
+  .subCardTitle {
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
+
+  .subStatement > span {
+    display: block;
+  }
+
+  .subStatementMuted {
+    color: var(--ink-3);
+  }
+
+  .subDescription,
+  .subIntroDescription {
+    color: var(--ink-2);
+    font-size: var(--type-body);
+    line-height: var(--body-leading);
+  }
+
+  .subIntro > .inner {
+    gap: var(--space-32);
+  }
+
+  .subIntroDescription {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .subBoxtit {
+    display: grid;
+    grid-template-columns: var(--sub-four-columns) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--layout-gutter);
+    width: 100%;
+    text-align: left;
+  }
+
+  .subBodyColumn {
+    width: calc(100% - var(--sub-four-columns) - var(--layout-gutter));
+    margin-left: calc(var(--sub-four-columns) + var(--layout-gutter));
+  }
+
+  .subTextLink {
+    display: inline;
+    font-size: var(--type-body);
+    font-weight: 500;
+    line-height: var(--body-leading);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    word-break: keep-all;
+  }
+
+  .skillList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+  }
+
+  .skillList > li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 50px;
+    padding: var(--space-12) var(--space-20);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-button);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: var(--type-body);
+    font-weight: 500;
+    line-height: var(--body-leading);
+  }
+
+  /* About */
+
+  .aboutTitleBreak {
+    display: none;
+  }
+
+  .strengthList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--layout-gutter);
+  }
+
+  .strengthList > li {
+    min-width: 0;
+  }
+
+  .strengthCard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    height: 100%;
+    padding: var(--sub-card-padding);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+
+  .strengthWork {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-12);
+    margin-top: auto;
+  }
+
+  .strengthWork > .subCaption {
+    flex: 0 0 44px;
+  }
+
+  .strengthWorkLink {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-12);
+    min-width: 0;
+    font-weight: 500;
+    line-height: var(--body-leading);
+  }
+
+  .strengthWorkLink > span:last-child {
+    flex-shrink: 0;
+  }
+
+  .skillColumns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--layout-gutter);
+  }
+
+  .skillColumns > article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-24);
+    min-width: 0;
+  }
+
+  .processBox {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-48);
+    padding: var(--sub-box-padding);
+    border-radius: var(--radius-section);
+    background: var(--dark);
+    color: var(--surface);
+  }
+
+  .processBox .subBoxtit {
+    // 패딩이 있어도 바깥 섹션의 본문 시작선과 일치
+    grid-template-columns:
+      calc(
+        (
+          100% + var(--sub-box-padding) * 2
+          - var(--layout-gutter) * 2
+        ) / 3 - var(--sub-box-padding)
+      )
+      minmax(0, 1fr);
+  }
+
+  .processBox .subStatementMuted,
+  .processList > li > p,
+  .processNote {
+    color: rgb(255 255 255 / 60%);
+  }
+
+  .processContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+
+  .processList {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--layout-gutter);
+  }
+
+  .processList > li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-top: var(--space-24);
+    border-top: 1px solid rgb(255 255 255 / 20%);
+  }
+
+  .processStepTitle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+
+  .processStepTitle h3 {
+    font-size: var(--type-body);
+    font-weight: 500;
+    line-height: var(--body-leading);
+  }
+
+  .aboutEducationBehind {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-80);
+  }
+
+  .educationList > div {
+    display: grid;
+    grid-template-columns:
+      calc((100% - var(--layout-gutter) * 3) / 4)
+      minmax(0, 1fr);
+    gap: var(--layout-gutter);
+    padding-block: var(--space-32);
+    border-top: 1px solid var(--line);
+  }
+
+  .educationList dt {
+    color: var(--ink-2);
+    font-weight: 400;
+  }
+
+  .educationList dd {
+    font-weight: 500;
+  }
+
+  .siteNotesLayout {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+    gap: var(--layout-gutter);
+  }
+
+  .siteNoteList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .siteNoteList > li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .siteNoteList h3 {
+    font-size: var(--type-body);
+    font-weight: 500;
+    line-height: var(--body-leading);
+  }
+
+  .siteNoteList p {
+    color: var(--ink-2);
+  }
+
+  .siteBrowser {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-image);
+    background: var(--surface-muted);
+  }
+
+  .siteBrowserBar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-12);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .siteBrowserBar > span {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-button);
+    background: var(--line);
+  }
+
+  .siteBrowserBar > div {
+    flex: 1;
+    height: 14px;
+    margin-left: var(--space-12);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-button);
+  }
+
+  .siteBrowserScreen {
+    aspect-ratio: 1.8;
+    background: var(--surface-muted);
+  }
+
+  /* Career */
+
+  .careerFacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-32);
+  }
+
+  .careerFacts > li {
+    flex-basis: var(--sub-four-columns);
+    font-size: var(--type-statement);
+    font-weight: 500;
+    line-height: var(--statement-leading);
+  }
+
+  .careerCardList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-gutter);
+  }
+
+  .careerCard {
+    display: grid;
+    grid-template-columns:
+      calc(var(--sub-four-columns) - var(--sub-card-padding) / 3)
+      minmax(0, 1fr);
+    align-items: start;
+    gap: var(--layout-gutter);
+    padding: var(--sub-card-padding);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+
+  /*
+   * カード内部の利用可能幅は1536px。
+   * その4col相当は496px。
+   * 496 - 32 / 3 = 485.33pxで本文基準線に揃う。
+   */
+
+  .careerIdentity {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+    min-width: 0;
+  }
+
+  .careerCurrent {
+    display: inline-flex;
+    padding: var(--space-8) var(--space-12);
+    border-radius: var(--radius-button);
+    background: var(--accent);
+    color: var(--ink);
+    font-size: var(--type-caption);
+    line-height: var(--caption-leading);
+  }
+
+  .careerDetail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    min-width: 0;
+  }
+
+  .careerDuties {
+    color: var(--ink-2);
+  }
+
+  .careerDuties > li {
+    word-break: keep-all;
+  }
+
+  .careerWorks {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .earlierList > li {
+    display: grid;
+    grid-template-columns:
+      repeat(2, calc((100% - var(--layout-gutter) * 3) / 4))
+      minmax(0, 1fr);
+    align-items: start;
+    gap: var(--layout-gutter);
+    padding-block: var(--space-32);
+    border-top: 1px solid var(--line);
+  }
+
+  .earlierList h3 {
+    font-size: var(--type-body);
+    font-weight: 500;
+    line-height: var(--body-leading);
+  }
+
+  .earlierPeriod,
+  .earlierDescription {
+    color: var(--ink-2);
+  }
+
+  /* CTA */
+
+  .subCtaBox {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    padding: var(--sub-box-padding);
+    border-radius: var(--radius-section);
+    background: var(--surface);
+  }
+
+  .subCtaActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-24);
+  }
+
+  .subCtaActions .btn-style1,
+  .subCtaActions .btn-style2 {
+    display: inline-flex;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 52px;
+    font-size: var(--type-body);
+    line-height: var(--body-leading);
+  }
+
+  .subCtaActions .btn-style1 i {
+    width: 36px;
+    height: 36px;
+    color: var(--ink);
+  }
+
+  .subCtaActions [aria-disabled="true"] {
+    cursor: default;
+  }
+
+  @media (max-width: 1200px) {
+    --sub-page-padding: 40px;
+
+    .processList {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    --sub-page-padding: 20px;
+    --sub-section-gap: 80px;
+    --sub-card-padding: 32px;
+    --sub-box-padding: 24px;
+    --sub-card-title: 32px;
+
+    padding-top: var(--space-48);
+
+    .subBoxtit,
+    .processBox .subBoxtit {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-20);
+    }
+
+    .subStatement {
+      // word-break: keep-all 적용
+      word-break: keep-all;
+      overflow-wrap: normal;
+    }
+
+    .subBodyColumn {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    .strengthList,
+    .skillColumns,
+    .siteNotesLayout,
+    .careerCard,
+    .educationList > div,
+    .earlierList > li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .strengthList {
+      gap: var(--space-24);
+    }
+
+    .skillColumns {
+      gap: var(--space-48);
+    }
+
+    .processList {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-16);
+    }
+
+    .processList > li {
+      gap: var(--space-8);
+      padding-top: var(--space-16);
+    }
+
+    .processStepTitle {
+      flex-direction: row;
+      align-items: baseline;
+      gap: var(--space-16);
+    }
+
+    .educationList > div,
+    .earlierList > li {
+      gap: var(--space-12);
+    }
+
+    .siteNotesLayout {
+      gap: var(--space-48);
+    }
+
+    .careerFacts {
+      flex-direction: column;
+      gap: var(--space-12);
+    }
+
+    .careerFacts > li {
+      flex-basis: auto;
+      font-size: var(--type-body);
+    }
+
+    .careerCard {
+      gap: var(--space-24);
+    }
+
+    .earlierList > li {
+      padding-block: var(--space-24);
+    }
+
+    .subCtaActions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-16);
+    }
+
+    .subCtaActions .btn-style1 {
+      justify-content: space-between;
+    }
+
+    .subCtaActions .subTextLink {
+      align-self: flex-start;
+    }
+  }
+}
+
+/* 시안마다 다른 모바일 타입 값 */
+@media (max-width: 768px) {
+  .aboutPage {
+    --type-h2: 56px;
+    --type-statement: 32px;
+
+    .aboutTitleBreak {
+      display: block;
+    }
+  }
+
+  .careerPage {
+    --type-h2: 32px;
+    --type-statement: 26px;
+    --sub-box-padding: 48px;
+  }
+}
