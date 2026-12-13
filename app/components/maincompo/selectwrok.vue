@@ -256,6 +256,40 @@ const bentoWorks = computed(() =>
     height: 100%;
     object-fit: cover;
 }
+
+.workFocus .rightArea figure,
+.project-card__thumbnail {
+    overflow: hidden;
+}
+
+.workFocus .rightArea img,
+.project-card__thumbnail img {
+    transform: scale(1);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .workFocus:hover .rightArea img,
+    .project-card:hover .project-card__thumbnail img {
+        transform: scale(1.05);
+    }
+}
+.workFocus:focus-within .rightArea img,
+.project-card:focus-visible .project-card__thumbnail img {
+    transform: scale(1.05);
+}
+
+.project-card__category {
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .workFocus .rightArea img,
+    .project-card .project-card__thumbnail img {
+        transition: none;
+        transform: none;
+    }
+}
 .project-card__placeholder { color: #5B6571; font-size: 14px; }
 .project-card__category {
     position: absolute;

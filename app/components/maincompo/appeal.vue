@@ -53,9 +53,97 @@ const candos = [
 <style scoped>
 .inner{flex-direction: column;width: 100%;align-items: start;row-gap: 9.95831rem;}
 .appealpointul{width: 100%;}
-.appealpointul ul{display: grid;grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));gap: 2.4rem;}
+.appealpointul ul{display: grid;grid-template-columns: repeat(4, minmax(0, 1fr));gap: var(--space-24);}
+.appealpointul > ul > li {
+    min-width: 0;
+}
+.appealpointul > ul > li > dl {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+    margin: 0;
+}
+
+.appealpointul dt,
+.appealpointul dd {
+    margin: 0;
+}
+.appealpointul .num {
+    color: var(--ink-2);
+    font-family: var(--font-display), var(--font-kr), sans-serif;
+    font-size: var(--type-caption);
+    font-weight: 400;
+    line-height: var(--caption-leading);
+    letter-spacing: var(--caption-tracking);
+}
+
+.appealpointul .img {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: var(--radius-image);
+    background: var(--surface-muted);
+}
+
+.appealpointul .img img {
+   display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.appealpointul .tit {
+    color: var(--ink);
+    font-size: var(--type-body);
+    font-weight: 500;
+    line-height: var(--body-leading);
+}
+.appealpointul .text {
+    width: 100%;
+    max-width: 295px;
+    color: var(--ink-2);
+    font-size: var(--type-body);
+    font-weight: 400;
+    line-height: var(--body-leading);
+    word-break: keep-all;
+}
+@media (hover: hover) and (pointer: fine) {
+    .appealpointul > ul > li:hover .img img {
+        transform: scale(1.06);
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .appealpointul .img img {
+        transition: none;
+    }
+
+    .appealpointul > ul > li:hover .img img {
+        transform: none;
+    }
+}
+
+@media (max-width: 1024px) {
+    .appealpointul > ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-40);
+    }
+}
 
 @media (max-width: 768px) {
     .inner { row-gap: 40px; }
+}
+
+@media (max-width: 640px) {
+    .appealpointul > ul {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .appealpointul .text {
+        max-width: none;
+    }
 }
 </style>

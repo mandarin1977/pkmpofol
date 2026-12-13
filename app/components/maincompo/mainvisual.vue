@@ -184,6 +184,50 @@
     padding-inline: 0;
 }
 
+.hero-bgtit {
+    animation: hero-title-rise 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-duck img {
+    animation: hero-duck-fly-in 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+@keyframes hero-duck-fly-in {
+    from {
+        opacity: 0;
+        transform: translate(35%, 6%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-duck img {
+        animation: none;
+    }
+}
+
+@keyframes hero-title-rise {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 115%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-bgtit {
+        animation: none;
+    }
+}
+
 @media (max-width: 1400px) {
     .mainVisualSct .inner {
         padding-inline: 20px;

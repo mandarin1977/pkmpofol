@@ -27,6 +27,35 @@ input{
     gap: var(--space-20);
     border-radius: var(--radius-button);
     background: var(--dark);
+    transition: gap 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-style1 > i {
+    flex-shrink: 0;
+}
+
+/* 호버·키보드 포커스 시 길어짐 */
+@media (hover: hover) and (pointer: fine) {
+    .btn-style1:not(:disabled):not([aria-disabled="true"]):hover {
+        gap: var(--space-40);
+    }
+}
+
+.btn-style1:focus-visible {
+    gap: var(--space-40);
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+}
+
+/* 누를 때 간격이 살짝 줄어듦 */
+.btn-style1:not(:disabled):not([aria-disabled="true"]):active {
+    gap: var(--space-24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-style1 {
+        transition: none;
+    }
 }
 
 .btn-style1 span{
@@ -87,3 +116,5 @@ input{
     font-weight: 500;
     line-height: 160%; /* 1.6rem */
 }
+
+
