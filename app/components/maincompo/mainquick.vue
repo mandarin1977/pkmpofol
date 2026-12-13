@@ -125,8 +125,6 @@ onBeforeUnmount(() => {
   width: max-content;
   gap: 6rem;
   margin: 0;
-
-  /* 最後の項目と次のFigmaの間も同じ間隔 */
   padding: 0 6rem 0 0;
 
   list-style: none;
@@ -146,7 +144,6 @@ onBeforeUnmount(() => {
     transform: translateX(0);
   }
   to {
-    /* 全体の半分ではなく、1묶음 너비만큼 이동 */
     transform: translateX(calc(-1 * var(--distance)));
   }
 }
