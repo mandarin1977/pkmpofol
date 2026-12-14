@@ -6,7 +6,7 @@
       <header class="case-head">
         <p class="eyebrow">CASE STUDY · {{project.category}}</p>
         <h2>{{project.title}}</h2>
-        <p class="summary">{{project.summary}}</p>
+        <p class="summary" v-if="project.description">{{ project.description }}</p>
       </header>
       <dl class="case-meta">
         <div>
@@ -105,7 +105,9 @@ const {data: siblings} = await useAsyncData('project-siblings' , async () => {
   const {data} = await supabase
     .from('projects')
     .select('id, title')
-    .order('year', {ascending: false})
+    .order('sort_order', { ascending: true, nullsFirst: false })   // ← 108번째 줄 자리
+    .order('start_date', { ascending: false })
+    .order('id', { ascending: false })
   return data
 })
 

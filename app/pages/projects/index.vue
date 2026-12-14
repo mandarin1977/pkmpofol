@@ -51,7 +51,9 @@ const {data : projects, status, error} = await useAsyncData(
         const {data, error} = await supabase
             .from('projects')
             .select('id, title, year, image_url')
-            .order('year', {ascending:false})
+            .order('sort_order', { ascending: true, nullsFirst: false })
+            .order('start_date', { ascending: false })
+            .order('id', { ascending: false })
 
         if (error) throw new Error(error.message)
 
