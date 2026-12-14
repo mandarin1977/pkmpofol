@@ -1,0 +1,401 @@
+@charset "UTF-8";
+.subPage.contactPage {
+  --layout-section-gap-sm: 120px;
+  --ink-3: #6f6f6a;
+  --danger: #b42318;
+  --danger-surface: #f9eded;
+  --form-control-height: 52px;
+  --form-touch-size: 48px;
+  --form-checkbox-size: var(--space-20);
+  --consent-gap: var(--space-8);
+  gap: var(--layout-section-gap-sm);
+}
+.subPage.contactPage button,
+.subPage.contactPage input,
+.subPage.contactPage textarea {
+  font: inherit;
+}
+.subPage.contactPage button:focus-visible,
+.subPage.contactPage a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.subPage.contactPage [aria-disabled=true] {
+  cursor: default;
+}
+.subPage.contactPage .contactBody {
+  display: grid;
+  grid-template-columns: var(--sub-four-columns) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--layout-gutter);
+}
+.subPage.contactPage .contactInfo,
+.subPage.contactPage .inquiryForm {
+  min-width: 0;
+}
+.subPage.contactPage .contactInfoList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+.subPage.contactPage .contactInfoItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding-bottom: var(--space-32);
+  border-bottom: 1px solid var(--line);
+}
+.subPage.contactPage .contactInfoItem > dt {
+  color: var(--ink-3);
+  letter-spacing: var(--caption-tracking);
+}
+.subPage.contactPage .contactInfoValue {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-width: 0;
+  font-weight: 500;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.subPage.contactPage .contactInfoValue > :first-child {
+  min-width: 0;
+}
+.subPage.contactPage .contactInfoItem:last-child .contactInfoValue {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.subPage.contactPage .contactCopy {
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink-2);
+}
+.subPage.contactPage .contactCopy:disabled {
+  color: var(--ink-3);
+  cursor: default;
+}
+.subPage.contactPage .contactReply {
+  margin-top: var(--space-32);
+  color: var(--ink-3);
+}
+.subPage.contactPage .contactCopyMessage {
+  color: var(--ink-2);
+}
+.subPage.contactPage .contactCopyMessage:not(:empty) {
+  margin-top: var(--space-12);
+}
+.subPage.contactPage .inquiryForm {
+  padding: var(--sub-box-padding);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.subPage.contactPage .inquiryFormContent,
+.subPage.contactPage .inquiryFields,
+.subPage.contactPage .inquirySuccess {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+.subPage.contactPage .inquiryType {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.subPage.contactPage .inquiryType > legend {
+  padding: 0;
+  margin-bottom: var(--space-12);
+}
+.subPage.contactPage .formLabel {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  color: var(--ink);
+  font-weight: 500;
+}
+.subPage.contactPage .formLabel > .subCaption {
+  color: var(--ink-3);
+}
+.subPage.contactPage .typeList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.subPage.contactPage .typePill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--form-control-height);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+  cursor: pointer;
+}
+.subPage.contactPage .typePill.on {
+  border-color: var(--dark);
+  background: var(--dark);
+  color: var(--surface);
+}
+.subPage.contactPage .typePill:has(.typeInput:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.subPage.contactPage {
+  /* 투명한 실제 radio를 pill 전체에 유지합니다. 키보드 조작도 가능합니다. */
+}
+.subPage.contactPage .typeInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.subPage.contactPage .inquiryType:disabled .typePill {
+  border-color: var(--line);
+  background: var(--surface-muted);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+.subPage.contactPage .formField,
+.subPage.contactPage .privacyField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+.subPage.contactPage .formControl {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--form-control-height);
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-image);
+  background: var(--surface);
+  color: var(--ink);
+  line-height: var(--body-leading);
+  appearance: none;
+}
+.subPage.contactPage .formControl::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+.subPage.contactPage .formControl:focus {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 0;
+}
+.subPage.contactPage .formControl:disabled {
+  background: var(--surface-muted);
+  color: var(--ink-3);
+  opacity: 1;
+  -webkit-text-fill-color: var(--ink-3);
+  cursor: not-allowed;
+}
+.subPage.contactPage .formTextarea {
+  /* 높이는 마크업의 rows="6"을 따르고, 세로 크기 조절을 허용합니다. */
+  height: auto;
+  padding-block: var(--space-16);
+  resize: vertical;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.subPage.contactPage .isError .formControl {
+  border-color: var(--danger);
+}
+.subPage.contactPage .isError .formControl:focus {
+  outline-color: var(--danger);
+}
+.subPage.contactPage .formError,
+.subPage.contactPage .inquiryAlert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  color: var(--danger);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.subPage.contactPage .formError > svg,
+.subPage.contactPage .inquiryAlert > svg {
+  flex: 0 0 var(--space-16);
+  margin-top: calc((1em * var(--caption-leading) - var(--space-16)) / 2);
+}
+.subPage.contactPage .formError > span,
+.subPage.contactPage .formError > p,
+.subPage.contactPage .inquiryAlert > span,
+.subPage.contactPage .inquiryAlert > p {
+  min-width: 0;
+}
+.subPage.contactPage .inquiryAlert {
+  padding: var(--space-16);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-image);
+  background: var(--danger-surface);
+}
+.subPage.contactPage .inquiryAlert > svg {
+  margin-top: calc((1em * var(--body-leading) - var(--space-16)) / 2);
+}
+.subPage.contactPage .privacyConsent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--consent-gap);
+}
+.subPage.contactPage .privacyConsent > label {
+  position: relative;
+  cursor: pointer;
+  /* 보이는 체크박스는 20px, 연결된 label의 클릭 높이는 48px입니다. */
+}
+.subPage.contactPage .privacyConsent > label::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * (var(--form-checkbox-size) + var(--consent-gap)));
+  width: calc(100% + var(--form-checkbox-size) + var(--consent-gap));
+  height: var(--form-touch-size);
+  transform: translateY(-50%);
+}
+.subPage.contactPage .privacyConsent > .subCaption,
+.subPage.contactPage .privacyConsent > .privacyLink {
+  flex-shrink: 0;
+  color: var(--ink-3);
+}
+.subPage.contactPage .formCheckbox {
+  position: relative;
+  flex: 0 0 var(--form-checkbox-size);
+  width: var(--form-checkbox-size);
+  height: var(--form-checkbox-size);
+  margin: 0;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
+  appearance: none;
+  cursor: pointer;
+}
+.subPage.contactPage .formCheckbox:checked {
+  background: var(--ink);
+}
+.subPage.contactPage .formCheckbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--space-8) / 2);
+  height: var(--space-8);
+  border: solid var(--surface);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -65%) rotate(45deg);
+}
+.subPage.contactPage .formCheckbox:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.subPage.contactPage .formCheckbox:disabled {
+  border-color: var(--ink-3);
+  background: var(--surface-muted);
+  cursor: not-allowed;
+}
+.subPage.contactPage .formCheckbox:disabled + label {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+.subPage.contactPage .privacyField.isError .formCheckbox {
+  border-color: var(--danger);
+}
+.subPage.contactPage .inquiryActions {
+  position: relative;
+}
+.subPage.contactPage .inquirySubmit,
+.subPage.contactPage .inquirySuccess > .btn-style2 {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--form-control-height);
+  font-size: var(--type-body);
+}
+.subPage.contactPage .inquirySubmit > i {
+  display: grid;
+  place-items: center;
+  width: calc(var(--space-20) + var(--space-16));
+  height: calc(var(--space-20) + var(--space-16));
+  color: var(--ink);
+}
+.subPage.contactPage .inquirySubmit > i > svg {
+  grid-area: 1/1;
+}
+.subPage.contactPage .isSending .inquirySubmit {
+  cursor: wait;
+}
+.subPage.contactPage .isSending .inquirySubmit > i > svg {
+  visibility: hidden;
+}
+.subPage.contactPage .isSending .inquirySubmit > i::after {
+  content: "";
+  grid-area: 1/1;
+  width: var(--space-16);
+  height: var(--space-16);
+  border: 2px solid var(--ink);
+  border-right-color: transparent;
+  border-radius: var(--radius-button);
+  animation: inquiry-spin 0.8s linear infinite;
+}
+.subPage.contactPage {
+  /* 스크린리더에 전송 상태를 전달하는 live region. */
+}
+.subPage.contactPage .inquiryProgress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.subPage.contactPage .inquirySuccess {
+  align-items: flex-start;
+  padding-block: var(--space-48);
+  word-break: keep-all;
+}
+.subPage.contactPage .inquirySuccess:focus,
+.subPage.contactPage .inquiryAlert:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+@media (max-width: 768px) {
+  .subPage.contactPage {
+    --layout-section-gap-sm: 60px;
+    --type-h2: 56px;
+    --type-statement: 26px;
+  }
+  .subPage.contactPage .contactBody {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-48);
+  }
+  .subPage.contactPage .inquiryForm {
+    padding: var(--sub-box-padding);
+  }
+  .subPage.contactPage .privacyConsent {
+    font-size: var(--type-caption);
+  }
+  .subPage.contactPage .privacyConsent > .privacyLink {
+    font-size: inherit;
+  }
+  .subPage.contactPage .inquirySubmit {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+@keyframes inquiry-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contactPage .isSending .inquirySubmit > i::after {
+    animation: none;
+  }
+}

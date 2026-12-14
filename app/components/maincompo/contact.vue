@@ -19,17 +19,22 @@
                 <ul class="contact-bottom">
                     <li class="contact-input">
                         <div class="inputwr">
-                            <input type="text">
-                            <label for=""></label>
+                            <a
+                                href="mailto:pkm9695@naver.com"
+                                class="email-link"
+                            >
+                                <span>이메일로 문의하기</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
                         </div>
-                        <button class="btn-style1 inputsbmint">
-                            <span>메일 보내기</span>
-                            <i>
+                        <NuxtLink to="/contact" class="btn-style1 inputsbmint">
+                            <span>문의 남기기</span>
+                            <i aria-hidden="true">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="11" height="10" viewBox="0 0 11 10" fill="none">
                                     <path d="M0.533203 4.53345H9.86654M5.86654 8.53345L9.86654 4.53345L5.86654 0.533447" stroke-width="1.06667" stroke-linecap="round" stroke-linejoin="round" stroke="#111111"/>
                                 </svg>
                             </i>
-                        </button>
+                        </NuxtLink>
                     </li>
                     <li>
                         <NuxtLink to="https://github.com/mandarin1977" class="btn-style2">github Link</NuxtLink>
@@ -42,8 +47,6 @@
         </div>
     </section>
 </template>
-<script setup>
-</script>
 <style scoped>
 .contactsct{
     margin-left: 1.5dvw;
@@ -71,60 +74,82 @@
     line-height: 85%; /* 15.0875rem */
     letter-spacing: -0.8875rem;    
 }
-.contact-bottom{
+.contact-bottom {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-12);
     padding-top: 6rem;
 }
-.contact-bottom .contact-input{
-    position: relative;
-    width: 50%;
+.contact-bottom .contact-input {
     display: flex;
-    flex-wrap: wrap;
-    background: #fff;
-    padding: 1rem .5rem;
-    border-radius: 3rem;
+    align-items: center;
+    gap: var(--space-8);
+    width: 50%;
+    min-width: 0;
+    padding: var(--space-8);
+    border-radius: var(--radius-button);
+    background: var(--surface);
 }
-.contact-bottom .contact-input .inputwr{
-    width: calc(100% - 150px);
-    height: 100%;
+.contact-bottom .inputwr {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--space-12);
+    min-width: 0;
+    padding-left: var(--space-16);
 }
-.contact-bottom .contact-input .inputwr input{
-    width: 100%;
-    height: 100%;
-    padding-left: 1rem;
-    border-radius: 3rem;
+.email-link {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-height: 48px;
+    gap: var(--space-8);
+    min-width: 0;
+    color: var(--ink);
+    line-height: var(--body-leading);
 }
-.contact-bottom li:nth-child(2){
+.email-link > span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.email-link > span:last-child {
+    flex-shrink: 0;
+}
+.email-link:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+}
+.contact-bottom .inputsbmint {
+    flex-shrink: 0;
+}
+.contact-bottom li:nth-child(2) {
     margin-left: auto;
-    margin-right: 1rem;
 }
-@media screen and (max-width:1024px) {
-    .contact-bottom .contact-input{
+@media screen and (max-width: 1024px) {
+    .contact-bottom .contact-input {
         width: 100%;
     }
 }
-@media screen and (max-width:768px) {
-    .bannerTit h3{
-        letter-spacing: -0.03em
+@media screen and (max-width: 768px) {
+    .bannerTit h3 {
+        letter-spacing: -0.03em;
     }
-}
-
-
-.contact-bottom { gap: 12px; }
-.contact-bottom .contact-input {
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 8px;
-}
-.contact-bottom .contact-input .inputwr {
-    flex: 1;
-    min-width: 0;
-    width: auto;
-}
-.contact-bottom .inputsbmint { flex-shrink: 0; }
-.contact-bottom li:nth-child(2) { margin-right: 0; }
-@media (max-width: 768px) {
-    .contact-bottom { padding-top: 32px; }
+    .contact-bottom {
+        padding-top: var(--space-32);
+    }
+    .contact-bottom .contact-input {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: var(--radius-card);
+    }
+    .contact-bottom .inputwr {
+        flex: auto;
+        width: 100%;
+    }
+    .contact-bottom .inputsbmint {
+        justify-content: space-between;
+        width: 100%;
+    }
 }
 </style>
