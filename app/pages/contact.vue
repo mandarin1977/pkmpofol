@@ -110,6 +110,14 @@ const contact = {
   privacy: null, // 개인정보 수집·이용 안내 URL 확정 후 입력
 }
 
+const config = useRuntimeConfig()
+
+const inquiryLabels = {
+  recruitment: '채용 제안',
+  project: '프로젝트 의뢰',
+  other: '기타',
+}
+
 const copyMessage = ref('')
 const formStatus = ref('default')
 
@@ -130,15 +138,37 @@ async function submitInquiry(payload) {
   formStatus.value = 'sending'
 
   try {
-    // 메일 API 연결부: 서버에서 실제 전송을 확인한 뒤 { success: true }를 반환합니다.
-    // 현재 server/api/contact.post.ts는 비어 있으므로 전송 완료로 처리하지 않습니다.
-    const response = await $fetch('/api/contact', {
+    const accessKey = String(config.public.web3formsAccessKey || '').trim()
+
+    if (!accessKey || payload.privacyConsent !== true) {
+      throw new Error('Contact form is not ready to submit.')
+    }
+
+    const inquiryType = inquiryLabels[payload.type] || inquiryLabels.other
+    const response = await $fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      body: payload,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: {
+        access_key: accessKey,
+        subject: `[ORI FLYING] ${inquiryType}`,
+        from_name: 'ORI FLYING 포트폴리오',
+        name: payload.name,
+        email: payload.email,
+        replyto: payload.email,
+        message: payload.message,
+        '문의 유형': inquiryType,
+        '회사·소속': payload.organization || '미입력',
+        '개인정보 수집·이용 동의': '동의',
+      },
+      timeout: 20000,
+      retry: 0,
     })
 
     if (response?.success !== true) {
-      throw new Error('Inquiry was not confirmed by the server.')
+      throw new Error('Inquiry was not accepted by Web3Forms.')
     }
 
     formStatus.value = 'success'
