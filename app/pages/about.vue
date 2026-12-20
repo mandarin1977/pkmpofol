@@ -178,6 +178,7 @@
       :secondary="[
         { label: '이력서 PDF', href: links.resume },
         { label: 'GitHub', href: links.github },
+        { label: '이전 포트폴리오 바로가기', href: links.previousPortfolio },
       ]"
       :more="{ label: '경력 자세히 보기', to: '/career' }"
     />
@@ -193,6 +194,7 @@ const links = {
   email: null, // 실제 mailto: 주소 입력
   resume: null, // 실제 PDF 경로 입력
   github: 'https://github.com/mandarin1977',
+  previousPortfolio: 'http://pkm2023.dothome.co.kr/',
 }
 
 const introduction = [
