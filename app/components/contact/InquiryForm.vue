@@ -131,14 +131,15 @@
           >
           <label :for="`${formId}-privacy`">개인정보 수집·이용에 동의합니다</label>
           <span class="subCaption">필수</span>
-          <component
-            :is="privacyHref ? 'a' : 'span'"
-            :href="privacyHref || undefined"
-            :aria-disabled="!privacyHref ? 'true' : undefined"
+          <button
+            type="button"
             class="subTextLink privacyLink"
+            aria-haspopup="dialog"
+            :aria-controls="`${formId}-notice`"
+            @click="privacyDialog.showModal()"
           >
             내용 보기
-          </component>
+          </button>
         </div>
 
         <p v-if="errors.privacyConsent" :id="`${formId}-privacy-error`" class="formError subCaption">
@@ -168,6 +169,28 @@
         <p class="subCaption inquiryProgress" role="status">{{ isSending ? '문의를 전송하고 있습니다.' : '' }}</p>
       </div>
     </form>
+
+    <dialog
+      ref="privacyDialog"
+      :id="`${formId}-notice`"
+      class="privacyDialog"
+      :aria-labelledby="`${formId}-notice-title`"
+    >
+      <h2 :id="`${formId}-notice-title`" class="subCardTitle">개인정보 수집·이용 안내</h2>
+      <dl>
+        <dt>이용 목적</dt>
+        <dd>채용 제안, 프로젝트 의뢰 및 기타 문의를 확인하고 답변하기 위해 사용합니다.</dd>
+        <dt>수집 항목</dt>
+        <dd>필수 항목은 문의 유형, 이름, 이메일, 문의 내용입니다. 회사·소속은 선택 사항입니다.</dd>
+        <dt>전송 및 보유 기간</dt>
+        <dd>문의는 Web3Forms를 통해 담당자 이메일로 전달됩니다. 담당자는 문의 처리가 끝날 때까지 정보를 보관하고 이후 삭제합니다.</dd>
+        <dt>동의 거부 안내</dt>
+        <dd>수집·이용에 동의하지 않을 수 있습니다. 동의하지 않으면 이 양식으로 문의를 보낼 수 없습니다.</dd>
+      </dl>
+      <button type="button" class="btn-style1" autofocus @click="privacyDialog.close()">
+        <span>닫기</span>
+      </button>
+    </dialog>
   </div>
 </template>
 
@@ -178,11 +201,11 @@ const props = defineProps({
     default: 'default',
     validator: (value) => ['default', 'sending', 'success', 'failure'].includes(value),
   },
-  privacyHref: { type: String, default: null },
 })
 
 const emit = defineEmits(['submit', 'reset'])
 const formId = useId()
+const privacyDialog = ref(null)
 const formElement = ref(null)
 const successMessage = ref(null)
 const failureMessage = ref(null)

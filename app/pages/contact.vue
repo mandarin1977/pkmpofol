@@ -25,12 +25,9 @@
               <div class="contactInfoItem">
                 <dt class="subCaption">EMAIL</dt>
                 <dd class="contactInfoValue">
-                  <component
-                    :is="contact.email ? 'a' : 'span'"
-                    :href="contact.email ? `mailto:${contact.email}` : undefined"
-                  >
-                    {{ contact.emailDisplay }}
-                  </component>
+                  <a :href="`mailto:${contact.email}`" class="subTextLink">
+                    이메일 보내기
+                  </a>
                   <button
                     type="button"
                     class="subTextLink contactCopy"
@@ -77,18 +74,17 @@
               <div class="contactInfoItem">
                 <dt class="subCaption">STATUS</dt>
                 <dd class="contactInfoValue">
-                  이직 준비중
+                  이직 준비 중
                 </dd>
               </div>
             </dl>
 
-            <p class="subCaption contactReply">보통 1일 안에 회신드립니다.</p>
+            <p class="subCaption contactReply">문의 확인 후 1일 이내에 회신드립니다.</p>
             <p class="subCaption contactCopyMessage" role="status">{{ copyMessage }}</p>
           </aside>
 
           <InquiryForm
             :status="formStatus"
-            :privacy-href="contact.privacy"
             @submit="submitInquiry"
             @reset="formStatus = 'default'"
           />
@@ -104,10 +100,8 @@ import '../assets/contact.css';
 
 const contact = {
   email: 'pkm9695@naver.com',
-  emailDisplay: 'hello@example.com', // 화면 표시용 예시 주소
   github: 'https://github.com/mandarin1977',
   resume: null, // 실제 PDF 경로 입력
-  privacy: null, // 개인정보 수집·이용 안내 URL 확정 후 입력
 }
 
 const config = useRuntimeConfig()

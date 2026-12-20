@@ -399,3 +399,41 @@
     animation: none;
   }
 }
+.subPage.contactPage button.privacyLink {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.subPage.contactPage .privacyDialog {
+  box-sizing: border-box;
+  width: min(32rem, calc(100% - 32px));
+  max-height: 85dvh;
+  margin: auto;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.privacyDialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+.privacyDialog dt {
+  margin-top: var(--space-20);
+  font-weight: 700;
+}
+.privacyDialog dd {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.privacyDialog .btn-style1 {
+  margin-top: var(--space-24);
+  width: 100%;
+}
