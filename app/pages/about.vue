@@ -271,7 +271,7 @@ const processes = [
 ]
 
 const education = [
-  { period: '[졸업연도]', title: '[학교 · 전공 · 졸업연도]' },
+  { period: '2021', title: '동서대학교 디지털미디어디자인 전공 졸업' },
   { period: '2023', title: '웹디자인기능사' },
   { period: '2021', title: 'GTQ 2급' },
 ]
