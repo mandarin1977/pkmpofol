@@ -66,10 +66,10 @@
 
                 <ul class="careerWorks" aria-label="대표 작업">
                   <li>
-                    <span class="subTextLink">
+                    <NuxtLink to="/projects/3" class="subTextLink">
                       부산남구육아종합지원센터
                       <span aria-hidden="true">→</span>
-                    </span>
+                    </NuxtLink>
                   </li>
                 </ul>
 
@@ -104,10 +104,7 @@
 
                 <ul class="careerWorks" aria-label="대표 작업">
                   <li>
-                    <span class="subTextLink">
-                      NH농협 차세대 계정계 UI 퍼블리싱
-                      <span aria-hidden="true">→</span>
-                    </span>
+                    NH농협 차세대 계정계 UI 퍼블리싱 <span class="subCaption">(비공개 프로젝트)</span>
                   </li>
                 </ul>
 
@@ -142,16 +139,16 @@
 
                 <ul class="careerWorks" aria-label="대표 작업">
                   <li>
-                    <span class="subTextLink">
+                    <NuxtLink to="/projects/6" class="subTextLink">
                       가온메탈 홈페이지 구축
                       <span aria-hidden="true">→</span>
-                    </span>
+                    </NuxtLink>
                   </li>
                   <li>
-                    <span class="subTextLink">
+                    <NuxtLink to="/projects/5" class="subTextLink">
                       우산재단 병원 홈페이지 이전·복원
                       <span aria-hidden="true">→</span>
-                    </span>
+                    </NuxtLink>
                   </li>
                 </ul>
 
@@ -184,10 +181,10 @@
 
                 <ul class="careerWorks" aria-label="대표 작업">
                   <li>
-                    <span class="subTextLink">
+                    <NuxtLink to="/projects/8" class="subTextLink">
                       Dr.Cure 자사몰
                       <span aria-hidden="true">→</span>
-                    </span>
+                    </NuxtLink>
                   </li>
                 </ul>
 
@@ -219,16 +216,16 @@
 
                 <ul class="careerWorks" aria-label="대표 작업">
                   <li>
-                    <span class="subTextLink">
+                    <NuxtLink to="/projects/9" class="subTextLink">
                       울진군체육회 홈페이지
                       <span aria-hidden="true">→</span>
-                    </span>
+                    </NuxtLink>
                   </li>
                   <li>
-                    <span class="subTextLink">
+                    <NuxtLink to="/projects/11" class="subTextLink">
                       2024 주니어 해양컨퍼런스
                       <span aria-hidden="true">→</span>
-                    </span>
+                    </NuxtLink>
                   </li>
                 </ul>
 
@@ -295,7 +292,7 @@ const careers = [
       '[공공기관 누리집 웹접근성 개선 — 공개 가능 여부 확인 후 기입]',
     ],
     works: [
-      { title: '부산남구육아종합지원센터', href: null },
+      { title: '부산남구육아종합지원센터', href: '/projects/3' },
     ],
     tools: ['ASP', 'JavaScript', 'Figma', 'GitLab', '폐쇄망 환경'],
   },
@@ -323,8 +320,8 @@ const careers = [
       'SEO/GEO 구조 개선',
     ],
     works: [
-      { title: '가온메탈 홈페이지 구축', href: null },
-      { title: '우산재단 병원 홈페이지 이전·복원', href: null },
+      { title: '가온메탈 홈페이지 구축', href: '/projects/6' },
+      { title: '우산재단 병원 홈페이지 이전·복원', href: '/projects/5' },
     ],
     tools: ['PHP', 'MySQL', 'Gnuboard', 'FTP'],
   },
@@ -337,7 +334,7 @@ const careers = [
       '자사 브랜드 쇼핑몰 퍼블리싱 및 프론트 일부',
     ],
     works: [
-      { title: 'Dr.Cure 자사몰', href: null },
+      { title: 'Dr.Cure 자사몰', href: '/projects/8' },
     ],
     tools: corePlatformTools,
   },
@@ -350,8 +347,8 @@ const careers = [
       '공공기관·기업 클라이언트 웹사이트 10개 이상 디자인·퍼블리싱',
     ],
     works: [
-      { title: '울진군체육회 홈페이지', href: null },
-      { title: '2024 주니어 해양컨퍼런스', href: null },
+      { title: '울진군체육회 홈페이지', href: '/projects/9' },
+      { title: '2024 주니어 해양컨퍼런스', href: '/projects/11' },
     ],
     tools: ['PHP CMS', 'HTML/CSS', 'jQuery', 'Photoshop', 'Illustrator'],
   },
