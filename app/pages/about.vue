@@ -139,22 +139,32 @@
 
           <div class="siteNotesLayout">
             <ol class="siteNoteList">
-              <li v-for="item in siteNotes" :key="item.id">
-                <span class="subCaption">{{ item.id }}</span>
-                <h3>{{ item.title }}</h3>
+              <li v-for="item in siteNotes" :key="item.id"
+                  :class="{ selected: activeNote === item.id }"
+                  @pointerenter="$event.pointerType === 'mouse' && (activeNote = item.id)">
+                <h3>
+                  <button type="button" :aria-pressed="activeNote === item.id"
+                    @focus="activeNote = item.id" @click="activeNote = item.id">
+                    <span class="subCaption">{{ item.id }}</span>
+                    {{ item.title }}
+                  </button>
+                </h3>
                 <p>{{ item.description }}</p>
               </li>
             </ol>
 
-            <!-- 실제 캡처가 준비되면 이 슬롯 안에 img 추가 -->
-            <div class="siteBrowser" aria-hidden="true">
+            <div class="siteBrowser">
               <div class="siteBrowserBar">
                 <span></span>
                 <span></span>
                 <span></span>
                 <div></div>
               </div>
-              <div class="siteBrowserScreen"></div>
+              <div class="siteBrowserScreen">
+                <Transition name="preview" mode="out-in">
+                  <SitePreview :key="activeNote" :step="activeNote" />
+                </Transition>
+              </div>
             </div>
           </div>
         </div>
@@ -175,6 +185,7 @@
 </template>
 
 <script setup>
+import SitePreview from '~/components/common/SitePreview.vue'
 import SubSectionTitle from '~/components/common/SubSectionTitle.vue'
 import SubPageCta from '~/components/common/SubPageCta.vue'
 
@@ -276,6 +287,7 @@ const education = [
   { period: '2021', title: 'GTQ 2급' },
 ]
 
+const activeNote = ref('01')
 const siteNotes = [
   {
     id: '01',
@@ -294,3 +306,28 @@ const siteNotes = [
   },
 ]
 </script>
+
+<style scoped>
+.siteNoteList > li { position: relative; }
+.siteNoteList button {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer;
+}
+.siteNoteList button::after { content: ''; position: absolute; inset: 0; }
+.siteNoteList button:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 5px; }
+.siteNoteList .subCaption {
+  padding: 4px 10px; border-radius: 99px; background: var(--surface-muted);
+}
+.selected button .subCaption { background: var(--accent); color: var(--ink); }
+.selected button { font-weight: 750; }
+.siteBrowserScreen { position: relative; }
+.siteBrowserScreen svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.preview-enter-active, .preview-leave-active { transition: opacity .24s ease; }
+.preview-enter-from, .preview-leave-to { opacity: 0; }
+@media (max-width: 768px) {
+  .siteBrowser { grid-row: 1; position: sticky; top: 76px; z-index: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-enter-active, .preview-leave-active { transition: none; }
+}
+</style>
