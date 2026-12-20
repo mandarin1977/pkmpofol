@@ -39,7 +39,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
 const numberlists = [
-  { id: 1, number: 3, unit: '년', txt: '실무 경력' },
+  { id: 1, number: 4, unit: '년', txt: '실무 경력' },
   { id: 2, number: 30, unit: '', txt: '참여 프로젝트' },
   { id: 3, number: 4, unit: '건', txt: '공공·금융 프로젝트' },
   { id: 4, number: 4, unit: '건', txt: 'CMS 구축·이전' },
