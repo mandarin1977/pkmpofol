@@ -20,8 +20,7 @@
         </div>
 
         <ul class="careerFacts" aria-label="경력 요약">
-          <li>총 경력 4년 8개월 (2026년 12월 말 기준)</li>
-          <li>근무 회사 8곳</li>
+          <li>총 경력 4년 8개월</li>
         </ul>
       </div>
     </section>
@@ -39,7 +38,7 @@
           <li>
             <article class="careerCard" aria-labelledby="career-company-1">
               <div class="careerIdentity">
-                <p class="subCaption">2026.09 — 2026.12.31</p>
+                <p class="subCaption">2026.09 — 2026.12</p>
 
                 <h3 id="career-company-1" class="subCardTitle">
                   소프트보울
@@ -50,7 +49,7 @@
                   DX 웹팀 웹퍼블리셔·웹디자이너
                 </p>
 
-                <span class="careerCurrent">근무 종료 예정</span>
+                <span class="careerCurrent">현재</span>
               </div>
 
               <div class="careerDetail">
@@ -286,7 +285,7 @@ const corePlatformTools = ['PHP', 'HTML/CSS', 'JavaScript', 'jQuery', '그누보
 const careers = [
   {
     id: 1,
-    period: '2026.09 — 2026.12.31',
+    period: '2026.09 — 2026.12',
     company: '소프트보울',
     role: 'DX 웹팀 웹퍼블리셔·웹디자이너',
     current: true,
