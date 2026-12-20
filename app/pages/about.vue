@@ -142,7 +142,7 @@
               <li v-for="item in siteNotes" :key="item.id">
                 <span class="subCaption">{{ item.id }}</span>
                 <h3>{{ item.title }}</h3>
-                <p>[직접 기입]</p>
+                <p>{{ item.description }}</p>
               </li>
             </ol>
 
@@ -238,7 +238,7 @@ const skillGroups = [
   },
   {
     title: '학습 중',
-    items: ['[직접 기입]'],
+    items: ['React', 'Java'],
   },
 ]
 
@@ -277,8 +277,20 @@ const education = [
 ]
 
 const siteNotes = [
-  { id: '01', title: 'Nuxt + Supabase 관리자 CMS 직접 구축' },
-  { id: '02', title: 'Figma 토큰 → CSS 변수 반응형' },
-  { id: '03', title: '이미지 최적화 [수치 생기면 기입]' },
+  {
+    id: '01',
+    title: 'Nuxt + Supabase 데이터 연동',
+    description: 'Supabase의 데이터베이스와 Storage를 연동해 프로젝트 정보와 이미지를 관리합니다. Nuxt의 동적 라우팅을 활용해 프로젝트별 상세 페이지를 구현하고, 데이터 조회 방식을 목록과 상세로 분리했습니다.',
+  },
+  {
+    id: '02',
+    title: 'Figma 디자인을 반응형 UI로 구현',
+    description: '색상, 여백, 모서리 크기 등 반복되는 디자인 요소를 CSS 변수로 관리합니다. CSS Grid와 clamp()를 활용해 다양한 화면 크기에서도 일관된 디자인을 유지하도록 구현했습니다.',
+  },
+  {
+    id: '03',
+    title: '이미지 지연 로딩 적용',
+    description: '이미지가 많은 포트폴리오의 특성을 고려해 프로젝트 썸네일에 Lazy Loading을 적용했습니다. 화면에 가까워진 이미지부터 불러오도록 구성해 초기 로딩 부담을 줄였습니다.',
+  },
 ]
 </script>
