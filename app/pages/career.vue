@@ -20,8 +20,8 @@
         </div>
 
         <ul class="careerFacts" aria-label="경력 요약">
-          <li>[총 경력 N년]</li>
-          <li>[참여 회사 N곳]</li>
+          <li>총 경력 4년 8개월 (2026년 12월 말 기준)</li>
+          <li>근무 회사 8곳</li>
         </ul>
       </div>
     </section>
@@ -39,17 +39,18 @@
           <li>
             <article class="careerCard" aria-labelledby="career-company-1">
               <div class="careerIdentity">
-                <p class="subCaption">2026.09 — 현재</p>
+                <p class="subCaption">2026.09 — 2026.12.31</p>
 
                 <h3 id="career-company-1" class="subCardTitle">
                   소프트보울
+                  <span class="careerType">프리랜서</span>
                 </h3>
 
                 <p class="subDescription">
                   DX 웹팀 웹퍼블리셔·웹디자이너
                 </p>
 
-                <span class="careerCurrent">현재</span>
+                <span class="careerCurrent">근무 종료 예정</span>
               </div>
 
               <div class="careerDetail">
@@ -91,6 +92,7 @@
 
                 <h3 id="career-company-2" class="subCardTitle">
                   ㈜크레아이디
+                  <span class="careerType">프리랜서</span>
                 </h3>
 
                 <p class="subDescription">퍼블리싱팀</p>
@@ -114,6 +116,7 @@
                   <li>WebSquare 5.0</li>
                   <li>jQuery</li>
                   <li>SVN</li>
+                  <li>금융권 폐쇄망 환경</li>
                 </ul>
               </div>
             </article>
@@ -190,7 +193,7 @@
                 </ul>
 
                 <ul class="skillList" aria-label="작업 환경">
-                  <li>[직접 기입]</li>
+                  <li v-for="tool in corePlatformTools" :key="tool">{{ tool }}</li>
                 </ul>
               </div>
             </article>
@@ -278,10 +281,12 @@ import SubPageCta from '~/components/common/SubPageCta.vue'
 
 const resumeUrl = null // 실제 PDF 경로 입력
 
+const corePlatformTools = ['PHP', 'HTML/CSS', 'JavaScript', 'jQuery', '그누보드5', '영카트', 'Figma', 'Photoshop']
+
 const careers = [
   {
     id: 1,
-    period: '2026.09 — 현재',
+    period: '2026.09 — 2026.12.31',
     company: '소프트보울',
     role: 'DX 웹팀 웹퍼블리셔·웹디자이너',
     current: true,
@@ -306,7 +311,7 @@ const careers = [
     works: [
       { title: 'NH농협 차세대 계정계 UI 퍼블리싱', href: null },
     ],
-    tools: ['WebSquare 5.0', 'jQuery', 'SVN'],
+    tools: ['WebSquare 5.0', 'jQuery', 'SVN', '금융권 폐쇄망 환경'],
   },
   {
     id: 3,
@@ -335,7 +340,7 @@ const careers = [
     works: [
       { title: 'Dr.Cure 자사몰', href: null },
     ],
-    tools: ['[직접 기입]'],
+    tools: corePlatformTools,
   },
   {
     id: 5,
