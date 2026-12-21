@@ -27,9 +27,18 @@
         </div>
       </dl>
 
-      <a class="case-site" v-if="project.site_url" :href="project.site_url" target="_blank" rel="noopener noreferrer">
-        라이브 사이트 ↗
-      </a>
+      <div v-if="siteLinks.length" class="case-sites">
+        <a
+          v-for="site in siteLinks"
+          :key="site.url"
+          class="case-site"
+          :href="site.url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ site.label }} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
 
     <figure v-if="project.detail_image_url" class="case-main">
       <img v-if="project.detail_image_url" :src="project.detail_image_url" :alt="`${project.title}`">
@@ -100,6 +109,15 @@ const {data: project, status, error} = await useAsyncData(
 if (!project.value) {
   throw createError({ statusCode: 404, statusMessage : '프로젝트를 찾을 수 없습니다.' })
 }
+
+const siteLinks = computed(() => {
+  const { site_links, site_url } = project.value ?? {}
+  if (Array.isArray(site_links)) {
+    const links = site_links.filter(site => site?.label && /^https?:\/\//i.test(site.url))
+    if (links.length) return links
+  }
+  return site_url ? [{ label: '라이브 사이트', url: site_url }] : []
+})
 
 const {data: siblings} = await useAsyncData('project-siblings' , async () => {
   const {data} = await supabase
@@ -178,12 +196,18 @@ const next = computed(() => siblings.value?.[currentIndex.value + 1])
   letter-spacing: 0.04em;
 }
 .case-meta dd { font-size: 14px; line-height: 1.7; }
+.case-sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
 .case-site {
+  gap: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  margin-top: 18px;
   padding: 10px 18px;
   border: 1px solid currentColor;
   border-radius: 8px;
