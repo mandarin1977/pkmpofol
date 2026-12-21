@@ -4,26 +4,14 @@
 
     <article v-else-if="project" class="case">
       <header class="case-head">
-        <p class="eyebrow">CASE STUDY · {{project.category}}</p>
+        <p class="eyebrow">CASE STUDY<span v-if="project.category?.trim()"> · {{ project.category }}</span></p>
         <h2>{{project.title}}</h2>
-        <p class="summary" v-if="project.description">{{ project.description }}</p>
+        <p class="summary" v-if="project.description?.trim()">{{ project.description }}</p>
       </header>
-      <dl class="case-meta">
-        <div>
-          <dt>CLIENT</dt>
-          <dd>{{project.client}}</dd>
-        </div>
-        <div>
-          <dt>PERIOD</dt>
-          <dd>{{project.period}}</dd>
-        </div>
-        <div>
-          <dt>ROLE · 기여도</dt>
-          <dd>{{project.role}}</dd>
-        </div>
-        <div>
-          <dt>TOOLS</dt>
-          <dd>{{project.tools?.join(' · ') }}</dd>
+      <dl v-if="metadata.length" class="case-meta">
+        <div v-for="field in metadata" :key="field.label">
+          <dt>{{ field.label }}</dt>
+          <dd>{{ field.value }}</dd>
         </div>
       </dl>
 
@@ -43,27 +31,21 @@
     <figure v-if="project.detail_image_url" class="case-main">
       <img v-if="project.detail_image_url" :src="project.detail_image_url" :alt="`${project.title}`">
     </figure>
-    <section class="case-story">
-      <div>
-        <p class="eyebrow">01 · 과제</p>
-        <h2>무엇이 문제였나</h2>
-        <p>{{ project.problem }}</p>
+    <section v-if="story.length" class="case-story">
+      <div v-for="(item, index) in story" :key="item.label">
+        <p class="eyebrow">{{ sectionNumber(index) }} · {{ item.label }}</p>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.text }}</p>
       </div>
-      <div>
-        <p class="eyebrow">02 · 해결</p>
-        <h2>어떻게 풀었나</h2>
-        <p>{{ project.solution }}</p>
-      </div>     
     </section>
-    <!-- 03: 데이터 있을 때만 -->
-    <section v-if="project.points?.length" class="case-points">
-      <p class="eyebrow">03 · 작업 포인트</p>
+    <section v-if="points.length" class="case-points">
+      <p class="eyebrow">{{ sectionNumber(story.length) }} · 작업 포인트</p>
       <h2>디자인과 코드에서 신경 쓴 것</h2>
       <ul>
-        <li v-for="(point, i) in project.points" :key="i">
-          <figure v-if="point.img"><img :src="point.img" alt=""></figure>
-          <h3>{{ point.title }}</h3>
-          <p>{{ point.desc }}</p>
+        <li v-for="(point, i) in points" :key="i">
+          <figure v-if="point.img?.trim()"><img :src="point.img" alt=""></figure>
+          <h3 v-if="point.title?.trim()">{{ point.title }}</h3>
+          <p v-if="point.desc?.trim()">{{ point.desc }}</p>
         </li>
       </ul>
     </section>     
@@ -109,6 +91,26 @@ const {data: project, status, error} = await useAsyncData(
 if (!project.value) {
   throw createError({ statusCode: 404, statusMessage : '프로젝트를 찾을 수 없습니다.' })
 }
+
+const metadata = computed(() => {
+  const { client, period, role, tools } = project.value ?? {}
+  return [
+    { label: 'CLIENT', value: client },
+    { label: 'PERIOD', value: period },
+    { label: 'ROLE · 기여도', value: role },
+    { label: 'TOOLS', value: tools?.filter(tool => tool?.trim()).join(' · ') },
+  ].filter(field => field.value?.trim())
+})
+
+const story = computed(() => [
+  { label: '과제', title: '무엇이 문제였나', text: project.value?.problem },
+  { label: '해결', title: '어떻게 풀었나', text: project.value?.solution },
+].filter(item => item.text?.trim()))
+
+const points = computed(() => (project.value?.points ?? []).filter(
+  point => point?.title?.trim() || point?.desc?.trim() || point?.img?.trim(),
+))
+const sectionNumber = index => String(index + 1).padStart(2, '0')
 
 const siteLinks = computed(() => {
   const { site_links, site_url } = project.value ?? {}
@@ -180,7 +182,7 @@ const next = computed(() => siblings.value?.[currentIndex.value + 1])
 }
 .case .case-meta {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 3fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 24px;
   margin-top: 40px;
   padding-block: 20px;
@@ -233,6 +235,7 @@ const next = computed(() => siblings.value?.[currentIndex.value + 1])
   border-block: 1px solid var(--case-line);
   background: #ecece8;
 }
+.case-story > div:only-child, .case-meta > div:only-child { grid-column: 1 / -1; }
 .case-story > div { min-width: 0; }
 .case-story h2, .case-points > h2 {
   margin-top: 16px;
@@ -251,7 +254,7 @@ const next = computed(() => siblings.value?.[currentIndex.value + 1])
 .case-points { margin-top: var(--case-gap); }
 .case-points > ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(300px, 30%)), 1fr));
   gap: 24px;
   margin-top: 32px;
   padding: 0;
@@ -271,7 +274,7 @@ const next = computed(() => siblings.value?.[currentIndex.value + 1])
 .case-points figure img { display: block; width: 100%; height: auto; }
 .case-points h3 { margin-top: 16px; font-size: 18px; font-weight: 600; line-height: 1.5; }
 .case-points h3:first-child { margin-top: 0; }
-.case-points h3 + p {
+.case-points li > p {
   margin-top: 10px;
   color: var(--ink-2, #555);
   font-size: 14px;
@@ -309,7 +312,7 @@ const next = computed(() => siblings.value?.[currentIndex.value + 1])
 }
 @media (max-width: 1024px) {
   .case .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .case-points > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-points > ul { grid-template-columns: repeat(auto-fit, minmax(45%, 1fr)); }
 }
 @media (max-width: 640px) {
   .case-head .summary { margin-top: 16px; }
